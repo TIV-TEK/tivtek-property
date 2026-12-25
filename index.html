@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIVTEK — Everything Is a Threat Until Proven Otherwise</title>
+  <style>
+    :root {
+      --bg-black: #05070b;
+      --panel-dark: #0b1019;
+      --neon-blue: #38b6ff;
+      --neon-glow: rgba(56, 182, 255, 0.55);
+      --text-main: #eaf2fb;
+      --text-muted: #8fa3bd;
+      --border-steel: #1c2d45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .brushed-steel {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.016) 0px,
+          rgba(255, 255, 255, 0.016) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(145deg, #1a2434 0%, #0b1018 50%, #05070b 100%);
+      border-top: 1px solid #263c5c;
+      border-bottom: 1px solid #263c5c;
+      box-shadow: 0 0 35px rgba(0, 140, 255, 0.14);
+    }
+
+    .tivtek-banner {
+      width: 100%;
+      padding: 52px 20px;
+      text-align: center;
+    }
+
+    .tivtek-logo {
+      display: inline-block;
+      font-family: 'Arial Black', Impact, sans-serif;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #9ec5e8 48%, #3c5473 52%, #cbe4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(56, 182, 255, 0.85)) drop-shadow(0 0 24px rgba(0, 132, 255, 0.55));
+      user-select: none;
+    }
+
+    .motto-line {
+      margin-top: 10px;
+      font-size: clamp(0.78rem, 2.3vw, 0.98rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--neon-glow);
+    }
+
+    .tagline-sub {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #c6d4e6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    p.lead {
+      font-size: 1.05rem;
+      color: #c6d4e6;
+      max-width: 800px;
+      margin-bottom: 32px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-steel);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 20px rgba(56, 182, 255, 0.16);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--neon-blue);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .center-crest {
+      text-align: center;
+      padding: 36px 20px;
+      margin: 8px 0;
+    }
+
+    .center-crest .tivtek-logo {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      letter-spacing: 5px;
+    }
+
+    .center-crest .motto-mini {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      color: var(--neon-blue);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .highlight-box {
+      background: linear-gradient(145deg, #0e1624 0%, #070b12 100%);
+      border: 1px solid #28446b;
+      border-radius: 14px;
+      padding: 28px;
+      margin-top: 28px;
+    }
+
+    .highlight-box h3 {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .highlight-box p {
+      color: #b7c8de;
+      font-size: 0.98rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #1d75d8 0%, #38b6ff 100%);
+      color: #03070d;
+      font-weight: 900;
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 18px rgba(56, 182, 255, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--neon-blue);
+      border: 1px solid var(--neon-blue);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 44px 20px 60px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-note {
+      max-width: 720px;
+      margin: 16px auto 0;
+      font-size: 0.78rem;
+      color: #61748f;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="tivtek-banner brushed-steel">
+    <div class="tivtek-logo">TIVTEK</div>
+    <div class="motto-line">Everything Is a Threat Until Proven Otherwise</div>
+    <div class="tagline-sub">Turning Strangers Into Customers, and Customers Into Clients Since 1992 &bull; We Cut Costs, Not Corners.</div>
+  </header>
+
+  <section class="container">
+    <div class="section-kicker">Raleigh &bull; Garner &bull; Wake County</div>
+    <h2>We Cover Everything You See—and Don’t See—on Your Property.</h2>
+    <p class="lead">
+      We are here to prevent—not just fix—your property problems. While national franchises mark up prices 2&times; to 4&times; to pay for TV ads, call centers, and middle managers, TIVTEK eliminates corporate bloat—giving homeowners and builders direct local trade craftsmanship backed by 100% open-book verification.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Duplicate Photo Proof</h3>
+        <p>Before we ever discuss a repair, we snap timestamped photos of every exterior condition we find and send duplicate copies directly to your phone or email for your permanent records.</p>
+      </div>
+      <div class="card">
+        <h3>Side-by-Side Visual Walk-Through</h3>
+        <p>Never take a stranger’s word for what’s happening on your roofline, gutters, siding, or yard. We walk you directly to the exact spot so you inspect it with your own eyes.</p>
+      </div>
+      <div class="card">
+        <h3>Open Research—Zero Pressure</h3>
+        <p>Want to look up what an issue can cause or compare solutions before deciding? Research it right beside us or on your own—you decide whether to handle it now or later.</p>
+      </div>
+      <div class="card">
+        <h3>Dust-, Dirt- &amp; Debris-Free Guarantee</h3>
+        <p>Guaranteed white-glove service from beginning to end. Owner Sean Tivis Cahoon (G5 Contractor) stays on-site and handles all subcontractor scheduling so you never have to chase a crew.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>The Open-Book Cost-Plus Advantage</h3>
+      <p>
+        You never pay inflated corporate franchise markups. For specialized trade work, you see the exact local subcontractor price plus a flat, transparent management fee—saving you thousands while we personally oversee the job site and guarantee the workmanship.
+      </p>
+    </div>
+
+    <div class="cta-row">
+      <a href="sms:19843823848" class="btn-primary">Text Sean Anytime: (984) 382-3848</a>
+      <a href="tel:19843823848" class="btn-secondary">Call for a Free Walk-Around</a>
+    </div>
+  </section>
+
+  <div class="center-crest brushed-steel">
+    <div class="tivtek-logo">TIVTEK</div>
+    <div class="motto-mini">Everything Is a Threat Until Proven Otherwise</div>
+  </div>
+
+  <section class="container">
+    <div class="section-kicker">Proven Craftsmanship Since 1992</div>
+    <h2>One Trusted Number for Homeowners, Builders &amp; Investors</h2>
+    <p class="lead">
+      Backed by over 30 years of hands-on trades leadership across residential, commercial, and crew-foreman operations—delivering spotless results on time, every time.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Gutters &amp; Roofline Protection</h3>
+        <p>Gutter cleaning, micromesh gutter guards, fascia and soffit repairs, and detailed shingle/roofline inspections to stop water damage before it starts.</p>
+      </div>
+      <div class="card">
+        <h3>Exterior Care &amp; Curb Appeal</h3>
+        <p>Whole-house soft and pressure washing, Hardie and vinyl siding repairs, exterior painting, and deck or fence restoration.</p>
+      </div>
+      <div class="card">
+        <h3>Interior Flooring &amp; Trim</h3>
+        <p>Hardwood, laminate, and LVP flooring installation, interior painting, trim carpentry, and front-door hardware reinforcement.</p>
+      </div>
+      <div class="card">
+        <h3>Builder &amp; Investor Punch-List Prep</h3>
+        <p>Single-point coordination for pre-closing walkthrough prep, multi-trade punch lists, yard cleanups, and white-glove final cleanouts so closings stay on schedule.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="center-crest brushed-steel">
+    <div class="tivtek-logo">TIVTEK</div>
+    <div class="motto-mini">Everything Is a Threat Until Proven Otherwise</div>
+  </div>
+
+  <footer>
+    <p style="color:#ffffff; font-size:1.05rem;"><strong>Owner:</strong> Sean Tivis Cahoon &nbsp;|&nbsp; <strong>Field:</strong> G5 Contractor</p>
+    <p style="margin-top:8px;">
+      <strong>Text or Call Anytime:</strong> <a href="tel:19843823848" style="color:var(--neon-blue); text-decoration:none; font-weight:700;">(984) 382-3848</a>
+      &nbsp;|&nbsp;
